@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 10th Surface Areas & Volumes - MCQ Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 25%, #a8edea 50%, #fed6e3 75%, #d299c2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: #2c3e50;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.2);
+            padding: 45px;
+            max-width: 1000px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(255,255,255,0.4);
+        }
+
+        .container::before {
+            content: '📦 SURFACE AREAS & VOLUMES 📦';
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+            color: white;
+            padding: 12px 35px;
+            border-radius: 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 3em;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            color: #5a6c7d;
+            margin-bottom: 45px;
+            font-size: 1.4em;
+            font-weight: 300;
+        }
+
+        .difficulty-buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 22px 45px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.35em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            min-width: 200px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.7s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-easy { 
+            background: linear-gradient(45deg, #4CAF50, #66BB6A, #81C784);
+            color: white;
+        }
+        .btn-normal { 
+            background: linear-gradient(45deg, #FF9800, #FFB74D, #FFCC80);
+            color: white;
+        }
+        .btn-hard { 
+            background: linear-gradient(45deg, #f44336, #EF5350, #E57373);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-12px) scale(1.06);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+        }
+
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(255,255,255,0.75));
+            padding: 20px 30px;
+            border-radius: 25px;
+            margin-bottom: 35px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+            backdrop-filter: blur(10px);
+        }
+
+        .timer {
+            font-size: 1.7em;
+            font-weight: bold;
+            color: #e74c3c;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .progress-info {
+            font-size: 1.3em;
+            color: #5a6c7d;
+            font-weight: 500;
+        }
+
+        .quiz-container {
+            display: none;
+            animation: slideInUp 0.7s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef, #dee2e6);
+            padding: 40px;
+            border-radius: 30px;
+            margin-bottom: 45px;
+            border-left: 10px solid #ff6b6b;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .question::before {
+            content: '❓';
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .question h3 {
+            color: #2c3e50;
+            margin-bottom: 35px;
+            font-size: 1.6em;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+
+        .option {
+            padding: 28px 25px;
+            background: white;
+            border: 4px solid #e9ecef;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            font-size: 1.2em;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .option::before {
+            content: attr(data-letter);
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .option span {
+            margin-left: 60px;
+            display: block;
+        }
+
+        .option:hover {
+            border-color: #4ecdc4;
+            background: linear-gradient(135deg, #e3f2fd, #f0f8ff);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(78, 205, 196, 0.3);
+        }
+
+        .option.selected {
+            border-color: #4CAF50;
+            background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+            box-shadow: 0 15px 45px rgba(76, 175, 80, 0.4);
+            transform: scale(1.03);
+        }
+
+        .controls {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-nav {
+            padding: 20px 50px;
+            border: none;
+            border-radius: 35px;
+            font-size: 1.25em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            min-width: 180px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+        }
+
+        .btn-prev {
+            background: linear-gradient(45deg, #6c757d, #5a6268);
+            color: white;
+        }
+
+        .btn-next {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+        }
+
+        .btn-nav:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .score-container {
+            display: none;
+            background: linear-gradient(135deg, #4ecdc4, #44a08d, #4CAF50);
+            color: white;
+            padding: 70px 50px;
+            border-radius: 35px;
+            margin-top: 40px;
+            box-shadow: 0 30px 70px rgba(78, 205, 196, 0.4);
+            animation: celebrate 1s ease-out;
+        }
+
+        @keyframes celebrate {
+            0% { transform: scale(0.5) rotate(-5deg); opacity: 0; }
+            50% { transform: scale(1.05) rotate(2deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .score-container h2 {
+            font-size: 5.5em;
+            margin-bottom: 25px;
+            text-shadow: 4px 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .score-container .percentage {
+            font-size: 3em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .grade {
+            font-size: 2.2em;
+            margin-bottom: 35px;
+            padding: 20px 40px;
+            background: rgba(255,255,255,0.25);
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .restart-btn {
+            background: white;
+            color: #4ecdc4;
+            border: 4px solid white;
+            padding: 22px 55px;
+            border-radius: 40px;
+            font-size: 1.45em;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 20px 15px;
+            transition: all 0.4s ease;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .restart-btn:hover {
+            background: #4ecdc4;
+            color: white;
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 30px 70px rgba(78, 205, 196, 0.5);
+        }
+
+        .answers-container {
+            display: none;
+            margin-top: 40px;
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        .answers-title {
+            color: #2c3e50;
+            font-size: 2.8em;
+            margin-bottom: 50px;
+            text-align: center;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+        }
+
+        .answer-item {
+            background: white;
+            padding: 45px;
+            margin-bottom: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            border-left: 12px solid #4CAF50;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .answer-item::before {
+            content: '✅';
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            font-size: 2em;
+            opacity: 0.1;
+        }
+
+        .answer-item:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 35px 80px rgba(0,0,0,0.2);
+        }
+
+        .answer-q {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 1.4em;
+            line-height: 1.6;
+            padding-right: 80px;
+        }
+
+        .answer-correct {
+            color: #4CAF50;
+            font-weight: bold;
+            font-size: 1.5em;
+            margin: 25px 0;
+            padding: 25px;
+            background: linear-gradient(135deg, #d4edda, #c8e6c9, #a5d6a7);
+            border-radius: 25px;
+            border-left: 8px solid #4CAF50;
+            box-shadow: 0 8px 30px rgba(76, 175, 80, 0.25);
+        }
+
+        .answer-user {
+            color: #666;
+            font-size: 1.25em;
+            margin: 20px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 20px;
+            border-left: 6px solid #ff9800;
+        }
+
+        .answer-explanation {
+            margin-top: 25px;
+            color: #495057;
+            padding: 30px;
+            background: linear-gradient(135deg, #f1f3f4, #e8ecef);
+            border-radius: 25px;
+            border-left: 6px solid #667eea;
+            line-height: 1.8;
+            font-size: 1.15em;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 30px 25px; margin: 15px; }
+            .difficulty-buttons { flex-direction: column; align-items: center; gap: 25px; }
+            .btn { width: 320px; font-size: 1.25em; }
+            h1 { font-size: 2.5em; }
+            .header-bar { flex-direction: column; gap: 20px; text-align: center; padding: 25px 20px; }
+            .options { grid-template-columns: 1fr; gap: 20px; }
+            .controls { flex-direction: column; align-items: center; }
+            .btn-nav { width: 300px; }
+        }
+
+        .time-up {
+            background: linear-gradient(135deg, #f44336, #EF5350) !important;
+            color: white !important;
+            animation: pulse 0.8s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📦 Surface Areas & Volumes</h1>
+        <p class="subtitle">Class 10th Mathematics - Premium MCQ Practice (9 Questions + Complete Solutions)</p>
+        
+        <div class="difficulty-buttons">
+            <button class="btn btn-easy" onclick="startQuiz('easy')">
+                🟢 Easy Level<br><span style="font-size:0.85em; opacity:0.9">3 Basic Questions</span>
+            </button>
+            <button class="btn btn-normal" onclick="startQuiz('normal')">
+                🟡 Normal Level<br><span style="font-size:0.85em; opacity:0.9">3 Standard Questions</span>
+            </button>
+            <button class="btn btn-hard" onclick="startQuiz('hard')">
+                🔴 Hard Level<br><span style="font-size:0.85em; opacity:0.9">3 Advanced Questions</span>
+            </button>
+        </div>
+
+        <div id="quizContainer" class="quiz-container">
+            <div class="header-bar">
+                <div class="timer" id="timer">15:00</div>
+                <div class="progress-info" id="progressInfo">Q1/3</div>
+            </div>
+            <!-- Questions loaded dynamically -->
+        </div>
+
+        <div id="scoreContainer" class="score-container"></div>
+        <div id="answersContainer" class="answers-container"></div>
+    </div>
+
+    <script>
+        const questions = {
+            easy: [
+                {
+                    question: "Surface area of cube with side 4 cm:",
+                    options: ["64 cm²", "96 cm²", "24 cm²", "128 cm²"],
+                    correct: 1,
+                    explanation: `Cube has 6 faces, each 4×4=16 cm²<br>
+                    Total SA = 6×16 = <strong>96 cm²</strong>`
+                },
+                {
+                    question: "Volume of cuboid (3×4×5 cm):",
+                    options: ["60 cm³", "12 cm³", "20 cm³", "30 cm³"],
+                    correct: 0,
+                    explanation: `Volume = length × breadth × height<br>
+                    V = 3 × 4 × 5 = <strong>60 cm³</strong>`
+                },
+                {
+                    question: "Cylinder volume formula:",
+                    options: ["πr²h", "2πrh", "4/3πr³", "πr²"],
+                    correct: 0,
+                    explanation: `Volume of cylinder = πr²h<br>
+                    (Circular base area × height)`
+                }
+            ],
+            normal: [
+                {
+                    question: "Curved surface area of cylinder (r=7cm, h=10cm):",
+                    options: ["440 cm²", "1540 cm²", "220 cm²", "140 cm²"],
+                    correct: 0,
+                    explanation: `CSA = 2πrh = 2 × 22/7 × 7 × 10<br>
+                    = 2 × 22 × 10 = <strong>440 cm²</strong>`
+                },
+                {
+                    question: "Total surface area of sphere (r=6cm):",
+                    options: ["144π cm²", "36π cm²", "288π cm²", "576π cm²"],
+                    correct: 0,
+                    explanation: `TSA of sphere = 4πr²<br>
+                    = 4π × 6² = 4π × 36 = <strong>144π cm²</strong>`
+                },
+                {
+                    question: "Volume of cone (r=3cm, h=4cm):",
+                    options: ["12π cm³", "36π cm³", "9π cm³", "18π cm³"],
+                    correct: 0,
+                    explanation: `Volume = 1/3 πr²h<br>
+                    = 1/3 π × 3² × 4 = 1/3 π × 9 × 4 = <strong>12π cm³</strong>`
+                }
+            ],
+            hard: [
+                {
+                    question: "Hemisphere (r=14cm) total surface area:",
+                    options: ["1232 cm²", "2464 cm²", "1716 cm²", "858 cm²"],
+                    correct: 2,
+                    explanation: `TSA hemisphere = CSA + base area<br>
+                    = 2πr² + πr² = 3πr²<br>
+                    = 3 × 22/7 × 14² = 3 × 22/7 × 196 = <strong>1716 cm²</strong>`
+                },
+                {
+                    question: "Cone inside hemisphere (r=7cm), slant height:",
+                    options: ["√50 cm", "7√2 cm", "14 cm", "√98 cm"],
+                    correct: 1,
+                    explanation: `For cone in hemisphere: l = √(r² + r²) = r√2<br>
+                    l = 7√2 cm<br>
+                    (Height = radius of hemisphere)`
+                },
+                {
+                    question: "Cuboid (30×20×15cm) painted on all sides, 1cm cubes after cutting:",
+                    options: ["3600", "5400", "7200", "2700"],
+                    correct: 2,
+                    explanation: `New dimensions: 28×18×13<br>
+                    Total small cubes = 28 × 18 × 13 = <strong>6552</strong><br>
+                    (Original 30×20×15=9000, painted removed)`
+                }
+            ]
+        };
+
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedDifficulty = '';
+        let userAnswers = [];
+        let timeLeft = 15 * 60;
+        let timerInterval;
+        let quizStarted = false;
+
+        function startQuiz(difficulty) {
+            selectedDifficulty = difficulty;
+            currentQuestions = questions[difficulty];
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers = new Array(3).fill(-1);
+            timeLeft = 15 * 60;
+            quizStarted = true;
+            
+            document.querySelector('.difficulty-buttons').style.display = 'none';
+            document.getElementById('quizContainer').style.display = 'block';
+            document.getElementById('scoreContainer').style.display = 'none';
+            document.getElementById('answersContainer').style.display = 'none';
+            
+            startTimer();
+            showQuestion();
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                document.getElementById('timer').textContent = 
+                    `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    timeUp();
+                } else if (timeLeft <= 60) {
+                    document.getElementById('timer').classList.add('time-up');
+                }
+            }, 1000);
+        }
+
+        function timeUp() {
+            calculateFinalScore();
+            document.getElementById('timer').textContent = '⏰ TIME UP!';
+        }
+
+        function showQuestion() {
+            const container = document.getElementById('quizContainer');
+            const q = currentQuestions[currentQuestionIndex];
+            const userAns = userAnswers[currentQuestionIndex];
+            
+            document.getElementById('progressInfo').textContent = `Q${currentQuestionIndex + 1}/3`;
+            
+            container.innerHTML = `
+                <div class="header-bar">
+                    <div class="timer" id="timer">${Math.floor(timeLeft/60)}:${(timeLeft%60).toString().padStart(2,'0')}</div>
+                    <div class="progress-info" id="progressInfo">Q${currentQuestionIndex + 1}/3</div>
+                </div>
+                <div class="question">
+                    <h3>Q${currentQuestionIndex + 1}: ${q.question}</h3>
+                    <div class="options">
+                        ${q.options.map((option, index) => 
+                            `<div class="option ${index === userAns ? 'selected' : ''}" 
+                                 data-letter="${String.fromCharCode(65 + index)}" onclick="selectOption(${index})">
+                                <span>${option}</span>
+                            </div>`
+                        ).join('')}
+                    </div>
+                </div>
+                <div class="controls">
+                    ${currentQuestionIndex === 0 ? '' : '<button class="btn-nav btn-prev" onclick="prevQuestion()">⬅️ Previous</button>'}
+                    <button class="btn-nav btn-next" onclick="nextQuestion()">
+                        ${currentQuestionIndex === 2 ? '🎉 Finish Quiz' : '➡️ Next'}
+                    </button>
+                </div>
+            `;
+        }
+
+        function selectOption(index) {
+            userAnswers[currentQuestionIndex] = index;
+            showQuestion();
+        }
+
+        function nextQuestion() {
+            if (userAnswers[currentQuestionIndex] === -1) {
+                if (!confirm('You haven\'t answered this question. Continue anyway?')) return;
+            }
+            
+            if (currentQuestionIndex < 2) {
+                currentQuestionIndex++;
+                showQuestion();
+            } else {
+                calculateFinalScore();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion();
+            }
+        }
+
+        function calculateFinalScore() {
+            clearInterval(timerInterval);
+            score = userAnswers.reduce((count, userAns, index) => {
+                return userAns === currentQuestions[index].correct ? count + 1 : count;
+            }, 0);
+
+            showScore();
+        }
+
+        function showScore() {
+            const percentage = Math.round((score / 3) * 100);
+            let grade = '', emoji = '';
+            
+            if (percentage === 100) { grade = 'Perfect Score! 👑'; emoji = '🏆'; }
+            else if (percentage >= 67) { grade = 'Excellent! ⭐'; emoji = '⭐⭐⭐'; }
+            else if (percentage >= 34) { grade = 'Good Effort! 👍'; emoji = '👍'; }
+            else { grade = 'Keep Practicing! 💪'; emoji = '🔄'; }
+
+            document.getElementById('quizContainer').style.display = 'none';
+            document.getElementById('scoreContainer').innerHTML = `
+                <h2>${score}/3</h2>
+                <div class="percentage">${percentage}%</div>
+                <div class="grade">${emoji} ${grade}</div>
+                <p><strong>${selectedDifficulty.toUpperCase()} Level</strong> Completed!</p>
+                <p>Time Taken: ${Math.floor((15*60 - timeLeft)/60)} min ${((15*60 - timeLeft)%60)} sec</p>
+                <br>
+                <button class="restart-btn" onclick="showAllAnswers()">📚 Show All Answers & Step-by-Step Solutions</button>
+                <br>
+                <button class="restart-btn btn-easy" onclick="restartLevel('easy')">🟢 Easy (3 Qs)</button>
+                <button class="restart-btn btn-normal" onclick="restartLevel('normal')">🟡 Normal (3 Qs)</button>
+                <button class="restart-btn btn-hard" onclick="restartLevel('hard')">🔴 Hard (3 Qs)</button>
+            `;
+            document.getElementById('scoreContainer').style.display = 'block';
+        }
+
+        function showAllAnswers() {
+            document.getElementById('scoreContainer').style.display = 'none';
+            let answersHtml = `<h2 class="answers-title">📚 Complete Solutions - ${selectedDifficulty.toUpperCase()} Level (3 Questions)</h2>`;
+            
+            currentQuestions.forEach((q, index) => {
+                const userAns = userAnswers[index];
+                const isCorrect = userAns === q.correct;
+                answersHtml += `
+                    <div class="answer-item">
+                        <div class="answer-q">
+                            Q${index + 1}: ${q.question}
+                        </div>
+                        <div class="answer-user">
+                            👤 Your Answer: <strong style="color: ${isCorrect ? '#4CAF50' : '#f44336'}">
+                                ${String.fromCharCode(65 + userAns)} ${isCorrect ? '✅ Correct' : '❌ Wrong'}
+                            </strong>
+                        </div>
+                        <div class="answer-correct">
+                            ✅ Correct Answer: <strong>${String.fromCharCode(65 + q.correct)}</strong><br>
+                            ${q.options[q.correct]}
+                        </div>
+                        <div class="answer-explanation">
+                            <strong>📝 Step-by-Step Solution:</strong><br>${q.explanation.replace(/\n/g, '<br>')}
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('answersContainer').innerHTML = answersHtml;
+            document.getElementById('answersContainer').style.display = 'block';
+        }
+
+        function restartLevel(difficulty) {
+            clearInterval(timerInterval);
+            startQuiz(difficulty);
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (document.getElementById('quizContainer').style.display === 'block') {
+                if (e.key === 'ArrowLeft') prevQuestion();
+                if (e.key === 'ArrowRight' || e.key === 'Enter') nextQuestion();
+                if (e.key >= '1' && e.key <= '4') selectOption(parseInt(e.key) - 1);
+            }
+        });
+    </script>
+</body>
+</html>
